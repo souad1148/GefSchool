@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(210 25% 7.8431%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(210 25% 7.8431%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.8431%);
+  --primary: hsl(217 91% 60%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 25% 7.8431%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(210 25% 7.8431%);
+  --accent: hsl(217 78% 95%);
+  --accent-foreground: hsl(217 91% 60%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214 32% 91%);
+  --input: hsl(214 32% 91%);
+  --ring: hsl(217 91% 60%);
+  --chart-1: hsl(217 91% 60%);
+  --chart-2: hsl(142 76% 36%);
+  --chart-3: hsl(47 96% 53%);
+  --chart-4: hsl(142 69% 58%);
+  --chart-5: hsl(340 75% 55%);
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(210 25% 7.8431%);
+  --sidebar-primary: hsl(217 91% 60%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(217 78% 95%);
+  --sidebar-accent-foreground: hsl(217 91% 60%);
+  --sidebar-border: hsl(214 32% 91%);
+  --sidebar-ring: hsl(217 91% 60%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.5rem;
+  --institutional-50: hsl(214 100% 97%);
+  --institutional-100: hsl(214 95% 93%);
+  --institutional-500: hsl(217 91% 60%);
+  --institutional-600: hsl(221 83% 53%);
+  --institutional-700: hsl(224 76% 48%);
+  --institutional-800: hsl(226 71% 40%);
+  --institutional-900: hsl(224 64% 33%);
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(200 6.6667% 91.1765%);
+  --card: hsl(228 9.8039% 10%);
+  --card-foreground: hsl(0 0% 85.0980%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(200 6.6667% 91.1765%);
+  --primary: hsl(217 91% 60%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(195 15.3846% 94.9020%);
+  --secondary-foreground: hsl(210 25% 7.8431%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(210 3.3898% 46.2745%);
+  --accent: hsl(224 64% 12%);
+  --accent-foreground: hsl(217 91% 60%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 5.2632% 14.9020%);
+  --input: hsl(207.6923 27.6596% 18.4314%);
+  --ring: hsl(217 91% 60%);
+  --chart-1: hsl(217 91% 60%);
+  --chart-2: hsl(142 76% 36%);
+  --chart-3: hsl(47 96% 53%);
+  --chart-4: hsl(142 69% 58%);
+  --chart-5: hsl(340 75% 55%);
+  --sidebar: hsl(228 9.8039% 10%);
+  --sidebar-foreground: hsl(0 0% 85.0980%);
+  --sidebar-primary: hsl(217 91% 60%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(224 64% 12%);
+  --sidebar-accent-foreground: hsl(217 91% 60%);
+  --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+  --sidebar-ring: hsl(217 91% 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .institutional-50 {
+    background-color: var(--institutional-50);
+  }
+  .institutional-100 {
+    background-color: var(--institutional-100);
+  }
+  .institutional-500 {
+    background-color: var(--institutional-500);
+  }
+  .institutional-600 {
+    background-color: var(--institutional-600);
+  }
+  .institutional-700 {
+    background-color: var(--institutional-700);
+  }
+  .institutional-800 {
+    background-color: var(--institutional-800);
+  }
+  .institutional-900 {
+    background-color: var(--institutional-900);
+  }
+
+  .text-institutional-50 {
+    color: var(--institutional-50);
+  }
+  .text-institutional-100 {
+    color: var(--institutional-100);
+  }
+  .text-institutional-500 {
+    color: var(--institutional-500);
+  }
+  .text-institutional-600 {
+    color: var(--institutional-600);
+  }
+  .text-institutional-700 {
+    color: var(--institutional-700);
+  }
+  .text-institutional-800 {
+    color: var(--institutional-800);
+  }
+  .text-institutional-900 {
+    color: var(--institutional-900);
+  }
+
+  .border-institutional-500 {
+    border-color: var(--institutional-500);
+  }
+  .border-institutional-600 {
+    border-color: var(--institutional-600);
+  }
+
+  .hover\:bg-institutional-50:hover {
+    background-color: var(--institutional-50);
+  }
+  .hover\:bg-institutional-700:hover {
+    background-color: var(--institutional-700);
+  }
+  .hover\:text-institutional-700:hover {
+    color: var(--institutional-700);
+  }
+  .hover\:text-institutional-900:hover {
+    color: var(--institutional-900);
+  }
+
+  .bg-institutional-50 {
+    background-color: var(--institutional-50);
+  }
+  .bg-institutional-100 {
+    background-color: var(--institutional-100);
+  }
+  .bg-institutional-600 {
+    background-color: var(--institutional-600);
+  }
+  .bg-institutional-700 {
+    background-color: var(--institutional-700);
+  }
+  .bg-institutional-900 {
+    background-color: var(--institutional-900);
+  }
+
+  .notification-badge {
+    animation: pulse 2s infinite;
+  }
+
+  .drag-item {
+    cursor: grab;
+    transition: all 0.2s ease;
+  }
+
+  .drag-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .time-slot {
+    height: 60px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .sidebar-transition {
+    transition: transform 0.3s ease-in-out;
+  }
+}
