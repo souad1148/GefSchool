@@ -1,7 +1,17 @@
-import { QueryClient, QueryFunction } from "@tanstack/react-query";
+import { QueryClient, QueryFunctionContext } from "@tanstack/react-query";
+import { getAuthToken, clearAuthToken } from "./auth";
+
+const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:3001";
 
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
+    // Si 401, nettoyer le token et rediriger vers login
+    if (res.status === 401) {
+      clearAuthToken();
+      window.location.href = '/login';
+      return;
+    }
+    
     const text = (await res.text()) || res.statusText;
     throw new Error(`${res.status}: ${text}`);
   }
@@ -10,11 +20,23 @@ async function throwIfResNotOk(res: Response) {
 export async function apiRequest(
   method: string,
   url: string,
-  data?: unknown | undefined,
+  data?: unknown,
 ): Promise<Response> {
-  const res = await fetch(url, {
+  
+  // Construction intelligente des headers
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+
+  // Ajouter automatiquement le token d'authentification si disponible
+  const token = getAuthToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const res = await fetch(`${API_BASE}${url}`, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers,
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });
@@ -24,21 +46,30 @@ export async function apiRequest(
 }
 
 type UnauthorizedBehavior = "returnNull" | "throw";
-export const getQueryFn: <T>(options: {
-  on401: UnauthorizedBehavior;
-}) => QueryFunction<T> =
-  ({ on401: unauthorizedBehavior }) =>
-  async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+
+export const getQueryFn = <T>({ on401: unauthorizedBehavior }: { on401: UnauthorizedBehavior }) =>
+  async ({ queryKey }: QueryFunctionContext) => {
+    
+    const headers: Record<string, string> = {};
+    
+    // Ajouter le token d'authentification
+    const token = getAuthToken();
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+    
+    const res = await fetch(`${API_BASE}${queryKey.join("/")}`, {
       credentials: "include",
+      headers,
     });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {
+      clearAuthToken();
       return null;
     }
 
     await throwIfResNotOk(res);
-    return await res.json();
+    return res.json() as Promise<T>;
   };
 
 export const queryClient = new QueryClient({
